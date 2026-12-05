@@ -16,7 +16,6 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         -march=native
         -mtune=native
         -flto
-        -fno-exceptions  # Optional: disable exceptions for lower overhead
     )
 endif()
 
@@ -42,6 +41,10 @@ target_compile_options(test_allocator PRIVATE -pthread)
 add_executable(benchmark benchmarks/benchmark.cpp)
 target_link_libraries(benchmark PRIVATE memory_pool)
 target_compile_options(benchmark PRIVATE -pthread)
+
+# Pool vs malloc comparison (see README "Benchmarks")
+add_executable(pool_vs_malloc benchmarks/pool_vs_malloc.cpp)
+target_link_libraries(pool_vs_malloc PRIVATE memory_pool)
 
 # Enable testing
 enable_testing()
